@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard • Product Review Aggregator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <!-- LEFT: header + chart + products -->
+    <main class="col-left">
+      <header class="app-header">
+        <h1>Product Review Aggregator</h1>
+        <p class="muted small">
+          Compare products, view aggregated review scores, and analyse monthly sales.
+        </p>
+      </header>
+
+      <!-- SALES CHART -->
+      <section class="card">
+        <div class="row space-between">
+          <div class="row" style="gap:8px; align-items:center;">
+            <h2 class="card-title">Monthly Sales — <span id="salesYearLabel"></span></h2>
+            <select id="salesYear"></select>
+          </div>
+          <div class="row" style="gap:6px;">
+            <button id="regenerateSales" class="btn ghost small">Regenerate</button>
+            <button id="downloadChart" class="btn ghost small">Download PNG</button>
+          </div>
+        </div>
+        <p class="muted tiny">
+          Simulated revenue; it updates based on the current filtered product list.
+        </p>
+        <div class="chart-wrapper">
+          <canvas id="salesChart" height="160"></canvas>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="card">
+        <div class="row space-between">
+          <h2 class="card-title">Products</h2>
+          <div class="row" style="gap:6px;">
+            <button id="exportCSV" class="btn ghost small">Export CSV</button>
+            <button id="exportJSON" class="btn ghost small">Export JSON</button>
+            <button id="importBtn" class="btn ghost small">Import JSON</button>
+            <input id="importFile" type="file" accept="application/json" style="display:none" />
+          </div>
+        </div>
+
+        <div id="products" class="products-list"></div>
+
+        <footer class="card-footer">
+          Data is stored locally in <strong>IndexedDB</strong>. Guests are read-only; registered users
+          can add products, reviews, and clear data.
+        </footer>
+      </section>
+    </main>
+
+    <!-- RIGHT: status + filters + add product -->
+    <aside class="col-right">
+      <!-- STATUS -->
+      <section class="card">
+        <div class="row space-between">
+          <div>
+            <div class="strong small">Online</div>
+            <div id="statusSubtitle" class="muted tiny"></div>
+          </div>
+          <div style="text-align:right;">
+            <div id="roleText" class="small strong"></div>
+            <button id="logoutBtn" class="btn ghost small full" style="margin-top:6px;">
+              Logout
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILTERS -->
+      <section class="card">
+        <h2 class="card-title">Filters</h2>
+
+        <div class="field">
+          <label for="search">Search</label>
+          <input id="search" type="text" placeholder="Search products or models" />
+        </div>
+
+        <div class="field">
+          <label for="filterCategory">Category</label>
+          <select id="filterCategory">
+            <option value="">All</option>
+          </select>
+        </div>
+
+        <div class="filter-price-row">
+          <div class="field">
+            <label for="filterMin">Min ₹</label>
+            <input id="filterMin" type="number" value="0" />
+          </div>
+          <div class="field">
+            <label for="filterMax">Max ₹</label>
+            <input id="filterMax" type="number" value="200000" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="filterRating">Min aggregator rating</label>
+          <select id="filterRating">
+            <option value="0">Any</option>
+            <option value="1">1★+</option>
+            <option value="2">2★+</option>
+            <option value="3">3★+</option>
+            <option value="4">4★+</option>
+            <option value="5">5★</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sortBy">Sort</label>
+          <select id="sortBy">
+            <option value="name-asc">Name ↑</option>
+            <option value="name-desc">Name ↓</option>
+            <option value="price-asc">Price ↑</option>
+            <option value="price-desc">Price ↓</option>
+          </select>
+        </div>
+
+        <button id="resetFilters" class="btn ghost small full">Reset filters</button>
+      </section>
+
+      <!-- ADD PRODUCT -->
+      <section class="card">
+        <h2 class="card-title">Add product</h2>
+
+        <div class="field">
+          <label for="productName">Product name</label>
+          <input id="productName" type="text" placeholder="e.g. Galaxy S24, MacBook Air" />
+        </div>
+
+        <div class="field">
+          <label for="productDesc">Short description</label>
+          <textarea id="productDesc" rows="2"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="productLink">Product link (URL)</label>
+          <input id="productLink" type="url" placeholder="https://example.com/product/…" />
+        </div>
+
+        <div class="row" style="gap:8px;">
+          <button id="addProduct" class="btn full">Add product</button>
+          <button id="clearAll" class="btn ghost full small-text">Clear all</button>
+        </div>
+
+        <p class="muted tiny">
+          Only registered users can add, edit, delete, or review products.
+        </p>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

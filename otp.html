@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OTP Login • Product Review Aggregator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="otp">
+  <div class="login-wrapper">
+    <section class="card login-card">
+      <h1 class="login-title">OTP Login</h1>
+      <p class="muted small">Login using your registered phone number.</p>
+      <hr />
+
+      <div class="field">
+        <label for="otpPhone">Phone number</label>
+        <input id="otpPhone" type="tel" placeholder="Enter registered phone number" />
+      </div>
+
+      <button id="sendOtpBtn" class="btn full">
+        Send OTP
+      </button>
+
+      <div id="otpArea" style="display:none; margin-top:15px;">
+        <p class="tiny muted">Enter the 6-digit OTP sent to your number.</p>
+
+        <div class="otp-box-wrap">
+          <input maxlength="1" class="otpBox" />
+          <input maxlength="1" class="otpBox" />
+          <input maxlength="1" class="otpBox" />
+          <input maxlength="1" class="otpBox" />
+          <input maxlength="1" class="otpBox" />
+          <input maxlength="1" class="otpBox" />
+        </div>
+
+        <p id="otpTimer" class="tiny muted" style="margin-top:6px;"></p>
+
+        <button id="verifyOtpBtn" class="btn full" style="margin-top:10px;">
+          Verify & Login
+        </button>
+
+        <button id="resendOtpBtn"
+                class="btn ghost full small"
+                style="margin-top:6px; display:none;">
+          Resend OTP
+        </button>
+      </div>
+
+      <p class="tiny muted" style="margin-top:10px;">
+        Back to <a href="login.html">Username/Password login</a>
+      </p>
+    </section>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

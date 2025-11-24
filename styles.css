@@ -1,0 +1,324 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f3f4f6;
+  --card-bg: #ffffff;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --text: #111827;
+  --muted: #6b7280;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Generic text helpers */
+.small {
+  font-size: 0.9rem;
+}
+.tiny {
+  font-size: 0.8rem;
+}
+.muted {
+  color: var(--muted);
+}
+.strong {
+  font-weight: 600;
+}
+.error-text {
+  color: #b91c1c;
+  min-height: 14px;
+}
+.full {
+  width: 100%;
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.card-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.card-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Layout - dashboard */
+.app-shell {
+  max-width: 1180px;
+  margin: 22px auto;
+  padding: 0 16px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 20px;
+}
+
+.col-left,
+.col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Layout - login / register / otp */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.login-card {
+  max-width: 380px;
+  width: 100%;
+}
+
+.login-title {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+}
+
+.login-links a {
+  text-decoration: none;
+  color: var(--accent);
+}
+.login-links a:hover {
+  text-decoration: underline;
+}
+
+/* Rows */
+.row {
+  display: flex;
+  align-items: center;
+}
+.row.space-between {
+  justify-content: space-between;
+}
+
+/* Inputs */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.field label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+input,
+select,
+textarea {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  font-size: 0.9rem;
+  outline: none;
+  background: #f9fafb;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 56px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-soft);
+  background: #ffffff;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 999px;
+  border: none;
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 500;
+}
+.btn.small {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+.btn.ghost {
+  background: #ffffff;
+  color: var(--accent);
+  border: 1px solid var(--accent-soft);
+}
+.btn:hover {
+  background: #1d4ed8;
+}
+.btn.ghost:hover {
+  background: var(--accent-soft);
+}
+
+/* Filter Min / Max fix */
+.filter-price-row {
+  display: flex;
+  gap: 10px;
+}
+.filter-price-row .field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* OTP boxes */
+.otp-box-wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.otpBox {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 1.3rem;
+  outline: none;
+  background: #f9fafb;
+  font-weight: 600;
+}
+
+.otpBox:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 3px var(--accent);
+  background: #fff;
+}
+
+/* Products */
+.products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: #f9fafb;
+}
+
+.product-thumb {
+  width: 70px;
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-main h3 {
+  margin: 0 0 2px;
+  font-size: 1rem;
+}
+
+.category-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.75rem;
+  margin-bottom: 2px;
+}
+
+.price-rating {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.product-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+/* Reviews */
+.reviews-wrap {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.review-item {
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+.review-stars {
+  color: #f59e0b;
+  font-size: 0.8rem;
+}
+
+/* Chart */
+.chart-wrapper {
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: #edf2f7;
+}

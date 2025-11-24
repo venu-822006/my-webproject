@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login • Product Review Aggregator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="login">
+  <div class="login-wrapper">
+    <section class="card login-card">
+      <h1 class="login-title">Product Review Aggregator</h1>
+      <p class="muted small">Login to continue.</p>
+      <hr />
+
+      <div class="field">
+        <label for="regUsername">Username (Registered only)</label>
+        <input id="regUsername" type="text" placeholder="Your username" />
+      </div>
+
+      <div class="field">
+        <label for="regPassword">Password</label>
+        <input id="regPassword" type="password" placeholder="Your password" />
+        <p class="muted tiny">Use the password you set during registration.</p>
+      </div>
+
+      <div id="loginError" class="tiny error-text"></div>
+
+      <button id="registeredLoginBtn" class="btn full" style="margin-top:4px;">
+        Login as Registered
+      </button>
+      <button id="guestLoginBtn" class="btn ghost full" style="margin-top:8px;">
+        Continue as Guest
+      </button>
+
+      <div class="row login-links" style="margin-top:12px; justify-content:space-between;">
+        <a href="otp.html" class="tiny">Login with OTP (Phone)</a>
+        <a href="register.html" class="tiny">New user? Register</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

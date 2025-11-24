@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register • Product Review Aggregator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="register">
+  <div class="login-wrapper">
+    <section class="card login-card">
+      <h1 class="login-title">Create Account</h1>
+      <p class="muted small">Register first, then login.</p>
+      <hr />
+
+      <div class="field">
+        <label for="newUsername">Username</label>
+        <input id="newUsername" type="text" placeholder="Choose a username" />
+      </div>
+
+      <div class="field">
+        <label for="newPhone">Phone number</label>
+        <input id="newPhone" type="tel" placeholder="10-digit phone number" />
+        <p class="muted tiny">Used for OTP login. Example: 9876543210</p>
+      </div>
+
+      <div class="field">
+        <label for="newPassword">Password</label>
+        <input id="newPassword" type="password" placeholder="Create a password" />
+      </div>
+
+      <div class="field">
+        <label for="newPasswordConfirm">Confirm password</label>
+        <input id="newPasswordConfirm" type="password" placeholder="Re-enter password" />
+      </div>
+
+      <div id="registerError" class="tiny error-text"></div>
+      <div id="registerSuccess" class="tiny" style="color:#15803d; min-height:14px;"></div>
+
+      <button id="registerBtn" class="btn full" style="margin-top:4px;">
+        Register
+      </button>
+
+      <p class="tiny muted" style="margin-top:10px;">
+        Already have an account?
+        <a href="login.html">Go to Login</a>
+      </p>
+    </section>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
